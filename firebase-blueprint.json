@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "A store that has salespeople and receives reviews.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the store."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "The Firebase Auth UID of the store owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the store was created."
+        }
+      },
+      "required": ["name", "ownerId", "createdAt"]
+    },
+    "Salesperson": {
+      "title": "Salesperson",
+      "description": "A salesperson working at a store.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the salesperson."
+        },
+        "storeId": {
+          "type": "string",
+          "description": "The ID of the store they work at."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the salesperson is currently active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the salesperson was added."
+        }
+      },
+      "required": ["name", "storeId", "active", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A customer review for a salesperson.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "description": "The ID of the store."
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "The ID of the salesperson being reviewed."
+        },
+        "rating": {
+          "type": "number",
+          "description": "The overall rating given (1-5)."
+        },
+        "friendliness": {
+          "type": "number",
+          "description": "Rating for friendliness (1-5)."
+        },
+        "speed": {
+          "type": "number",
+          "description": "Rating for speed (1-5)."
+        },
+        "knowledge": {
+          "type": "number",
+          "description": "Rating for product knowledge (1-5)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional comment from the customer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the review was submitted."
+        }
+      },
+      "required": ["storeId", "salespersonId", "rating", "friendliness", "speed", "knowledge", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": {
+        "$ref": "#/entities/Store"
+      },
+      "description": "Stores managed by owners."
+    },
+    "/salespeople/{salespersonId}": {
+      "schema": {
+        "$ref": "#/entities/Salesperson"
+      },
+      "description": "Salespeople belonging to stores."
+    },
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/Review"
+      },
+      "description": "Reviews submitted by customers."
+    }
+  }
+}
